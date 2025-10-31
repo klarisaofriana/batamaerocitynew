@@ -1,0 +1,106 @@
+<nav class="navbar navbar-expand-lg navbar-dark custom-navbar fixed-top">
+  <div class="container">
+    <!-- Logo -->
+    <a class="navbar-brand" href="index.html">
+      <img
+        src="images/logo_BA.jpeg"
+        alt="Logo Batam Aerocity"
+        class="logo-img"
+      />
+    </a>
+
+    <!-- Toggler -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Beranda</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"
+            >Tentang Kami</a
+          >
+          <ul class="dropdown-menu">
+            <li>
+              <a class="dropdown-item" href="profile/latar_belakang.html"
+                >Latar Belakang</a
+              >
+            </li>
+            <li>
+              <a class="dropdown-item" href="profile/tugas_fungsi.html"
+                >Tugas dan Fungsi</a
+              >
+            </li>
+            <li>
+              <a class="dropdown-item" href="profile/struktur_organisasi.html"
+                >Struktur Organisasi</a
+              >
+            </li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="layananDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Layanan
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="layananDropdown">
+            <li>
+              <a class="dropdown-item" href="layanan/layanan_kami.php"
+                >Layanan Kami</a
+              >
+            </li>
+            <li>
+              <a class="dropdown-item" href="layanan/kemitraan.html"
+                >Kemitraan</a
+              >
+            </li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="galeri.html">Galeri</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="kontak.html">Kontak</a>
+        </li>
+      </ul>
+
+      <!-- Tombol Masuk untuk Desktop -->
+      <div class="d-flex align-items-center desktop-login-btn">
+        <button
+          class="btn masuk-btn"
+          onclick="window.open('login.php', '_blank')"
+        >
+          <i class="fa-solid fa-user"></i> Masuk
+        </button>
+      </div>
+
+      <!-- Tombol Masuk untuk Mobile -->
+      <div class="mobile-login-btn" style="display: none">
+        <button
+          class="btn masuk-btn"
+          onclick="window.open('login.php', '_blank')"
+        >
+          <i class="fa-solid fa-user"></i> Masuk
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>

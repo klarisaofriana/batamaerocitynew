@@ -1,0 +1,137 @@
+/* css/map-fix.css */
+/* RESET LEAFLET STYLING */
+#map {
+  height: 500px !important;
+  width: 500px !important;
+  position: relative !important;
+  border-radius: 8px !important;
+  background: #f8f9fa !important;
+  z-index: 1 !important;
+}
+
+/* Force Leaflet container to take full size */
+.leaflet-container {
+  height: 100% !important;
+  width: 100% !important;
+  border-radius: 8px !important;
+  background: #f8f9fa !important;
+  font: 12px/1.5 "Helvetica Neue", Arial, Helvetica, sans-serif !important;
+}
+
+/* Fix tile layer */
+.leaflet-tile-container {
+  border-radius: 8px !important;
+}
+
+.leaflet-tile {
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+/* Fix controls */
+.leaflet-control-zoom {
+  border: none !important;
+  border-radius: 4px !important;
+  overflow: hidden !important;
+}
+
+.leaflet-control-zoom a {
+  background: white !important;
+  color: #333 !important;
+  border: 1px solid #ccc !important;
+  width: 30px !important;
+  height: 30px !important;
+  line-height: 30px !important;
+  text-decoration: none !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: #f8f9fa !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-radius: 4px !important;
+  margin: 0 !important;
+  padding: 2px 8px !important;
+}
+
+/* Fix popup */
+.leaflet-popup-content-wrapper {
+  border-radius: 8px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2) !important;
+}
+
+.leaflet-popup-content {
+  margin: 12px 16px !important;
+  line-height: 1.4 !important;
+}
+
+.leaflet-popup-tip {
+  box-shadow: none !important;
+}
+
+/* Custom markers */
+.custom-div-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.custom-marker-icon {
+  background: white !important;
+  border: 3px solid !important;
+  border-radius: 50% !important;
+  width: 40px !important;
+  height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 16px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.marker-active {
+  border-color: #1c5daa !important;
+  color: #1c5daa !important;
+}
+
+.marker-inactive {
+  border-color: #6c757d !important;
+  color: #6c757d !important;
+}
+
+.marker-new {
+  border-color: #dc3545 !important;
+  color: #dc3545 !important;
+}
+
+/* Loading state */
+.map-loading {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #f8f9fa !important;
+  border-radius: 8px !important;
+  z-index: 999 !important;
+  flex-direction: column !important;
+  gap: 15px !important;
+}
+
+.coordinate-display {
+  position: absolute !important;
+  bottom: 10px !important;
+  left: 10px !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  padding: 8px 12px !important;
+  border-radius: 4px !important;
+  z-index: 1000 !important;
+  font-size: 12px !important;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2) !important;
+  pointer-events: none !important;
+  border-left: 3px solid #1c5daa !important;
+}

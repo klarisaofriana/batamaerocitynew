@@ -1,0 +1,260 @@
+[16-Oct-2025 12:37:51 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:37:51 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:37:52 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:37:52 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:37:52 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:37:52 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:37:52 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:37:53 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:37:53 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:37:53 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:37:53 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:37:53 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:37:54 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:37:54 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:37:54 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:37:54 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:37:54 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:38:31 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:38:32 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:38:32 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:38:32 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:38:32 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:38:32 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:38:33 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:38:33 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:38:33 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:38:33 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:47:08 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:47:10 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:47:14 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:47:19 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:47:19 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:47:21 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:47:24 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:48:18 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:48:18 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:48:19 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:48:19 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:48:19 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:48:19 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:48:47 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:48:48 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:48:49 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:48:49 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:48:49 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:48:51 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:48:52 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:48:53 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:48:55 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:48:57 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:48:58 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200
+[16-Oct-2025 12:49:39 Europe/Berlin] PHP Fatal error:  Uncaught Error: Cannot use object of type mysqli_result as array in C:\xampp\htdocs\public_html\koneksi.php:200
+Stack trace:
+#0 C:\xampp\htdocs\public_html\index.php(7): getAllFacilities()
+#1 {main}
+  thrown in C:\xampp\htdocs\public_html\koneksi.php on line 200

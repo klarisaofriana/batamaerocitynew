@@ -1,0 +1,10 @@
+Options +FollowSymLinks
+RewriteEngine On
+
+# Pastikan index.php tetap jalan
+DirectoryIndex index.php
+
+# Jika bukan file atau folder nyata, arahkan ke file php dengan path relatif
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([a-zA-Z0-9_-]+)$ $1.php [QSA,L]

@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Latar Belakang - Batam Aerocity</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="../images/logo_BA.jpeg" type="image/jpeg" />
+
+    <!-- External CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+
+    <style>
+      /* Latar Belakang Specific Styles */
+      .latar-belakang-hero {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          #0d4a8a 100%
+        );
+        color: white;
+        padding: 120px 0 80px;
+        margin-bottom: 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        min-height: 350px;
+        display: flex;
+        align-items: center;
+      }
+
+      .latar-belakang-hero .container {
+        position: relative;
+        z-index: 3;
+      }
+
+      .page-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+        color: white;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        animation: fadeInUp 1s ease-out;
+      }
+
+      .page-subtitle {
+        font-size: 1.1rem;
+        font-weight: 400;
+        max-width: 800px;
+        margin: 0 auto 30px;
+        color: rgba(255, 255, 255, 0.95);
+        line-height: 1.6;
+        animation: fadeInUp 1s ease-out 0.3s both;
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Content Section */
+      .content-section {
+        padding: 40px 0 60px;
+      }
+
+      .section-title {
+        color: var(--primary-color);
+        font-weight: 700;
+        font-size: 2rem;
+        margin-bottom: 30px;
+        position: relative;
+        padding-bottom: 15px;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 70px;
+        height: 4px;
+        background: var(--secondary-color);
+        border-radius: 2px;
+      }
+
+      .content-card {
+        padding: 30px;
+        background-color: white;
+        border-radius: var(--border-radius);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        margin-bottom: 30px;
+        transition: var(--transition);
+      }
+
+      .content-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Highlight Text */
+      .highlight-text {
+        background-color: rgba(248, 160, 28, 0.1);
+        border-left: 4px solid var(--secondary-color);
+        padding: 20px;
+        margin: 25px 0;
+        border-radius: 0 var(--border-radius) var(--border-radius) 0;
+      }
+
+      /* Timeline Styles */
+      .timeline {
+        position: relative;
+        padding-left: 30px;
+        margin: 20px 0;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 8px;
+        height: 12px;
+        width: 12px;
+        border-radius: 50%;
+        background-color: var(--secondary-color);
+      }
+
+      .timeline-year {
+        font-weight: 700;
+        color: var(--primary-color);
+      }
+
+      /* Timeline Accordion Styles */
+      .timeline-accordion .accordion-button {
+        background-color: rgba(28, 93, 170, 0.05);
+        font-weight: 600;
+        color: var(--primary-color);
+        padding: 15px 20px;
+        border: none;
+        border-radius: var(--border-radius) !important;
+        margin-bottom: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+
+      .timeline-accordion .accordion-button:not(.collapsed) {
+        background-color: var(--primary-color);
+        color: white;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .timeline-accordion .accordion-button::after {
+        background-size: 1rem;
+      }
+
+      .timeline-accordion .accordion-body {
+        padding: 20px;
+        background-color: rgba(248, 249, 250, 0.5);
+        border-radius: 0 0 var(--border-radius) var(--border-radius);
+      }
+
+      /* Two-column layout */
+      .two-column-layout {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+      }
+
+      .column {
+        flex: 1;
+        min-width: 300px;
+      }
+
+      /* Sub Section Titles */
+      .sub-section-title {
+        color: var(--primary-color);
+        font-weight: 600;
+        font-size: 1.3rem;
+        margin: 25px 0 15px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid rgba(28, 93, 170, 0.1);
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 768px) {
+        .latar-belakang-hero {
+          padding: 100px 0 60px;
+          min-height: 300px;
+        }
+
+        .page-title {
+          font-size: 2rem;
+          margin-bottom: 15px;
+        }
+
+        .page-subtitle {
+          font-size: 1rem;
+          margin-bottom: 20px;
+        }
+
+        .content-section {
+          padding: 30px 0 40px;
+        }
+
+        .content-card {
+          padding: 20px;
+        }
+
+        .section-title {
+          font-size: 1.7rem;
+        }
+
+        .two-column-layout {
+          flex-direction: column;
+          gap: 20px;
+        }
+
+        .sub-section-title {
+          font-size: 1.2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="../index.php">
+          <img
+            src="../images/logo_BA.png"
+            alt="Logo Batam Aerocity"
+            class="logo-img"
+          />
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="../index.php">Beranda</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle active"
+                href="#"
+                id="tentangDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Tentang Kami
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="tentangDropdown">
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="../tentang_kami/latar_belakang.html"
+                    >Latar Belakang</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="../tentang_kami/tugas_fungsi.html"
+                    >Tugas dan Fungsi</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="../tentang_kami/struktur_organisasi.html"
+                    >Struktur Organisasi</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="layananDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Layanan
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="layananDropdown">
+                <li>
+                  <a class="dropdown-item" href="../layanan/layanan_kami.php"
+                    >Layanan Kami</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="../layanan/kemitraan.html"
+                    >Kemitraan</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../galeri.php">Galeri</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../kontak.html">Kontak</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Hero Section -->
+      <section class="latar-belakang-hero">
+        <div class="container">
+          <h1 class="page-title">Latar Belakang</h1>
+          <p class="page-subtitle">
+            Menelusuri sejarah dan perkembangan Bandara Hang Nadim yang menjadi
+            fondasi utama dalam pembangunan kawasan ekonomi terpadu Batam
+            Aerocity.
+          </p>
+        </div>
+      </section>
+
+      <!-- Content Section -->
+      <section class="content-section">
+        <div class="container">
+          <div class="row">
+            <div class="col-12">
+              <div class="content-card">
+                <h2 class="section-title">Sejarah Bandara Hang Nadim</h2>
+
+                <div class="highlight-text">
+                  <p>
+                    Bandara Hang Nadim merupakan bandara internasional dengan
+                    landasan pacu terpanjang di Indonesia, menjadi pusat
+                    pertumbuhan ekonomi dan logistik di wilayah Batam dan
+                    sekitarnya.
+                  </p>
+                </div>
+
+                <div class="two-column-layout">
+                  <!-- Kolom Kiri: Sejarah Utama -->
+                  <div class="column">
+                    <p>
+                      Bandara Hang Nadim memiliki sejarah panjang yang bermula
+                      dari sebuah lapangan terbang sederhana hingga menjadi
+                      bandara internasional seperti sekarang ini.
+                      Perkembangannya tidak lepas dari visi besar para pemimpin
+                      bangsa untuk menjadikan Batam sebagai pusat pertumbuhan
+                      ekonomi regional.
+                    </p>
+
+                    <h4 class="sub-section-title">Visi Pengembangan</h4>
+
+                    <p>
+                      B.J. Habibie memiliki visi yang besar untuk Bandara Hang
+                      Nadim. Beliau mengusulkan bandara ini dirancang mirip
+                      dengan Bandara Schiphol di Belanda, bekerja sama dengan
+                      Korea dan dirancang oleh arsitek asal Prancis. Kontraktor
+                      pembangunannya dikerjakan oleh Hutama Karya, Waskita
+                      Karya, dan PP dengan konsultan Scope Avia.
+                    </p>
+
+                    <p>
+                      Nama "Hang Nadim" diusulkan oleh Menteri Perhubungan saat
+                      itu, Roesmin Nurjadin, sebagai bandara di Batam. Usul
+                      tersebut diberikan kepada B.J. Habibie kemudian disetujui
+                      oleh Presiden Soeharto. Panglima Hang Nadim sendiri
+                      merupakan pahlawan asal Melayu yang berperang melawan
+                      penjajah Portugis di Selat Malaka.
+                    </p>
+
+                    <div class="highlight-text">
+                      <p>
+                        B.J. Habibie bercita-cita agar Bandara Hang Nadim
+                        menjadi bandara alternatif bagi Bandara Changi Singapura
+                        dan disiapkan sebagai hub kargo di wilayah Indonesia
+                        bagian barat. Inilah mengapa Bandara Hang Nadim memiliki
+                        landasan pacu terpanjang di Indonesia.
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Kolom Kanan: Timeline dan Perkembangan -->
+                  <div class="column">
+                    <h4 class="sub-section-title">Awal Mula Berdirinya</h4>
+
+                    <!-- Timeline Accordion -->
+                    <div
+                      class="accordion timeline-accordion"
+                      id="timelineAccordion"
+                    >
+                      <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading1974">
+                          <button
+                            class="accordion-button"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#collapse1974"
+                            aria-expanded="true"
+                            aria-controls="collapse1974"
+                          >
+                            1974 - Berdirinya Lapangan Terbang Batu Besar
+                          </button>
+                        </h2>
+                        <div
+                          id="collapse1974"
+                          class="accordion-collapse collapse show"
+                          aria-labelledby="heading1974"
+                          data-bs-parent="#timelineAccordion"
+                        >
+                          <div class="accordion-body">
+                            Berdirinya lapangan terbang (lapter) Batu Besar yang
+                            menjadi cikal bakal Bandara Hang Nadim. Lapter ini
+                            awalnya berfungsi untuk memudahkan mobilitas
+                            perusahaan minyak Pertamina dengan landasan pacu
+                            sepanjang 500-700 meter yang hanya bisa digunakan
+                            oleh pesawat kecil seperti Normander Skyvan dan
+                            CASA.
+                          </div>
+                        </div>
+                      </div>
+                      <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading1983">
+                          <button
+                            class="accordion-button collapsed"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#collapse1983"
+                            aria-expanded="false"
+                            aria-controls="collapse1983"
+                          >
+                            1983 - Pembangunan Tahap Pertama
+                          </button>
+                        </h2>
+                        <div
+                          id="collapse1983"
+                          class="accordion-collapse collapse"
+                          aria-labelledby="heading1983"
+                          data-bs-parent="#timelineAccordion"
+                        >
+                          <div class="accordion-body">
+                            Pembangunan Bandara Hang Nadim tahap pertama dimulai
+                            dengan menargetkan panjang landasan pacu menjadi
+                            2.500 meter agar dapat digunakan pesawat jenis
+                            Fokker. Pengembangan bandara ini dilakukan atas
+                            perintah mantan Presiden ke-3 Republik Indonesia
+                            sekaligus Ketua Otorita Batam saat itu, B.J.
+                            Habibie.
+                          </div>
+                        </div>
+                      </div>
+                      <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading1985">
+                          <button
+                            class="accordion-button collapsed"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#collapse1985"
+                            aria-expanded="false"
+                            aria-controls="collapse1985"
+                          >
+                            1985 - Mulai Melayani Penerbangan Domestik
+                          </button>
+                        </h2>
+                        <div
+                          id="collapse1985"
+                          class="accordion-collapse collapse"
+                          aria-labelledby="heading1985"
+                          data-bs-parent="#timelineAccordion"
+                        >
+                          <div class="accordion-body">
+                            Pada 1 Februari 1985, Bandara Hang Nadim mulai
+                            melayani penerbangan domestik. Maskapai penerbangan
+                            Merpati dan Garuda menjadi maskapai pertama yang
+                            membuka rute dari dan ke Batam, melayani sejumlah
+                            kota seperti Jakarta, Palembang, Pekanbaru, Medan,
+                            dan Bandung.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <h4 class="sub-section-title">
+                      Perkembangan Menjadi Aerocity
+                    </h4>
+
+                    <p>
+                      Seiring dengan perkembangan zaman, Bandara Hang Nadim
+                      tidak hanya berfungsi sebagai bandara biasa, tetapi
+                      dikembangkan menjadi kawasan aerocity yang terintegrasi.
+                      Konsep aerocity memadukan fungsi bandara dengan kawasan
+                      komercial, industri, logistik, dan bisnis yang saling
+                      mendukung.
+                    </p>
+
+                    <p>
+                      Batam Aerocity kini menjadi pusat pertumbuhan ekonomi baru
+                      yang memanfaatkan keberadaan bandara sebagai penggerak
+                      utama. Kawasan ini dirancang untuk menjadi hub logistik,
+                      perdagangan, dan industri yang terintegrasi dengan bandara
+                      internasional, menciptakan sinergi antara sektor
+                      transportasi udara dan perkembangan ekonomi regional.
+                    </p>
+
+                    <p>
+                      Dengan lokasi strategis di Pulau Batam yang berdekatan
+                      dengan Singapura dan Malaysia, Batam Aerocity memiliki
+                      potensi besar untuk menjadi pusat distribusi regional dan
+                      tujuan investasi yang menarik bagi para investor domestik
+                      maupun internasional.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer Desktop -->
+    <footer class="text-white pt-4 pb-2 footer-desktop">
+      <div class="container">
+        <div class="row footer-grid">
+          <!-- Logo dan Deskripsi -->
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="footer-info-section">
+              <img
+                src="../images/aerocity_logo.png"
+                alt="Batam Aerocity"
+                class="footer-logo"
+              />
+              <p class="footer-description">
+                Direktorat Pengelolaan Kawasan Bandara merupakan salah satu unit
+                usaha di bawah Anggota Kedeputian Bidang Pengelolaan Bandara,
+                Pelabuhan, dan Lalu Lintas Barang, yang memiliki tupoksi
+                melaksanakan perumusan, pengawasan pembangunan, pengendalian
+                kerja sama, operasional aset kawasan dan pengawasan pengelolaan
+                kawasan Bandar Udara Hang Nadim Batam.
+              </p>
+              <div class="social-icons mt-3">
+                <a
+                  href="https://www.facebook.com/share/1B16ggstpr/?mibextid=wwXIfr"
+                  class="text-white"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Facebook"
+                >
+                  <i class="bi bi-facebook"></i>
+                </a>
+                <a
+                  href="https://www.instagram.com/bpbatam?igsh=MWJwMzlkNzBhb3AzOQ=="
+                  class="text-white"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Instagram"
+                >
+                  <i class="bi bi-instagram"></i>
+                </a>
+                <a
+                  href="https://www.youtube.com/@BPBATAMBIFZA"
+                  class="text-white"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="YouTube"
+                >
+                  <i class="bi bi-youtube"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tautan Cepat -->
+          <div class="col-lg-2 col-md-6 mb-4">
+            <div class="footer-info-section">
+              <h5>TAUTAN CEPAT</h5>
+              <ul class="footer-links">
+                <li><a href="../index.php">Beranda</a></li>
+                <li>
+                  <a href="../tentang_kami/latar_belakang.html">Tentang Kami</a>
+                </li>
+                <li><a href="../layanan/layanan_kami.php">Layanan</a></li>
+                <li><a href="../galeri.php">Galeri</a></li>
+                <li><a href="../kontak.html">Kontak</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Kantor Pusat -->
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="footer-info-section">
+              <h5>KANTOR PUSAT</h5>
+              <p>
+                <i class="bi bi-geo-alt"></i> Jl. Hang Nadim No.01, Batu Besar,
+                Batam
+              </p>
+              <div class="mini-map">
+                <div id="footer-map"></div>
+                <a
+                  href="https://maps.google.com/?q=Bandara+Hang+Nadim,Batam"
+                  class="map-link"
+                  target="_blank"
+                >
+                  <i class="bi bi-arrow-up-right-square me-1"></i> Lihat peta
+                  lebih besar
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Jam Operasional -->
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="footer-info-section">
+              <h5>JAM OPERASIONAL</h5>
+              <p><strong>Senin - Jumat</strong></p>
+              <p>07:30 - 16:30 WIB</p>
+              <p><strong>Sabtu - Minggu</strong></p>
+              <p>Tutup</p>
+
+              <div class="mt-4">
+                <h5>LAYANAN CEPAT</h5>
+                <p>
+                  <i class="bi bi-telephone-outbound"></i> +62 778 - 462 048
+                </p>
+                <p>
+                  <i class="bi bi-envelope-paper"></i>
+                  batamaerocity@bpbatam.go.id
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12">
+            <p class="footer-copyright">
+              Copyright © 2025 Batam Aerocity, All Rights Reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Footer Mobile -->
+    <footer class="text-white pt-4 pb-2 footer-mobile">
+      <div class="container">
+        <div class="footer-info-section">
+          <img
+            src="../images/aerocity_logo.png"
+            alt="Batam Aerocity"
+            class="footer-logo"
+          />
+          <p class="footer-description">
+            Direktorat Pengelolaan Kawasan Bandara merupakan salah satu unit
+            usaha di bawah Anggota Kedeputian Bidang Pengelolaan Bandara,
+            Pelabuhan, dan Lalu Lintas Barang, yang memiliki tupoksi
+            melaksanakan perumusan, pengawasan pembangunan, pengendalian kerja
+            sama, operasional aset kawasan dan pengawasan pengelolaan kawasan
+            Bandar Udara Hang Nadim Batam.
+          </p>
+          <div class="social-icons">
+            <a
+              href="https://www.facebook.com/share/1B16ggstpr/?mibextid=wwXIfr"
+              class="text-white"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Facebook"
+            >
+              <i class="bi bi-facebook"></i>
+            </a>
+            <a
+              href="https://www.instagram.com/bpbatam?igsh=MWJwMzlkNzBhb3AzOQ=="
+              class="text-white"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Instagram"
+            >
+              <i class="bi bi-instagram"></i>
+            </a>
+            <a
+              href="https://www.youtube.com/@BPBATAMBIFZA"
+              class="text-white"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="YouTube"
+            >
+              <i class="bi bi-youtube"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Accordion untuk Mobile -->
+        <div class="accordion footer-accordion" id="footerAccordion">
+          <!-- Tautan Cepat -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseOne"
+              >
+                Tautan Cepat
+              </button>
+            </h2>
+            <div
+              id="collapseOne"
+              class="accordion-collapse collapse"
+              data-bs-parent="#footerAccordion"
+            >
+              <div class="accordion-body">
+                <ul class="footer-links">
+                  <li><a href="../index.php">Beranda</a></li>
+                  <li>
+                    <a href="../tentang_kami/latar_belakang.html"
+                      >Tentang Kami</a
+                    >
+                  </li>
+                  <li><a href="../layanan/layanan_kami.php">Layanan</a></li>
+                  <li><a href="../galeri.php">Galeri</a></li>
+                  <li><a href="../kontak.html">Kontak</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kantor Pusat -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseTwo"
+              >
+                Kantor Pusat
+              </button>
+            </h2>
+            <div
+              id="collapseTwo"
+              class="accordion-collapse collapse"
+              data-bs-parent="#footerAccordion"
+            >
+              <div class="accordion-body">
+                <p>
+                  <i class="bi bi-geo-alt"></i> Jl. Hang Nadim No.01, Batu
+                  Besar, Batam
+                </p>
+                <div class="mini-map">
+                  <div id="footer-map-mobile"></div>
+                  <a
+                    href="https://maps.google.com/?q=Bandara+Hang+Nadim,Batam"
+                    class="map-link"
+                    target="_blank"
+                  >
+                    <i class="bi bi-arrow-up-right-square me-1"></i> Lihat peta
+                    lebih besar
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Jam Operasional & Layanan Cepat -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseThree"
+              >
+                Jam Operasional & Layanan
+              </button>
+            </h2>
+            <div
+              id="collapseThree"
+              class="accordion-collapse collapse"
+              data-bs-parent="#footerAccordion"
+            >
+              <div class="accordion-body">
+                <h6>JAM OPERASIONAL</h6>
+                <p><strong>Senin - Jumat</strong></p>
+                <p>07:30 - 16:30 WIB</p>
+                <p><strong>Sabtu - Minggu</strong></p>
+                <p>Tutup</p>
+
+                <h6 class="mt-3">LAYANAN CEPAT</h6>
+                <p>
+                  <i class="bi bi-telephone-outbound"></i> +62 778 - 462 048
+                </p>
+                <p>
+                  <i class="bi bi-envelope-paper"></i>
+                  batamaerocity@bpbatam.go.id
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="row">
+          <div class="col-12">
+            <p class="footer-copyright">
+              Copyright © 2025 Batam Aerocity, All Rights Reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Peta Footer
+      let mapDesktop = null;
+      let mapMobile = null;
+
+      function initFooterMap() {
+        const hangNadimCoords = [1.120826, 104.112638];
+
+        // Peta Desktop
+        const footerMapElement = document.getElementById("footer-map");
+        if (footerMapElement) {
+          try {
+            footerMapElement.innerHTML = "";
+
+            if (footerMapElement._leaflet_id) {
+              delete L.Map.Instances[footerMapElement._leaflet_id];
+            }
+
+            mapDesktop = L.map("footer-map", {
+              zoomControl: true,
+              dragging: true,
+              scrollWheelZoom: false,
+              tap: false,
+            }).setView(hangNadimCoords, 15);
+
+            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+              attribution:
+                '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+              maxZoom: 18,
+              minZoom: 10,
+            }).addTo(mapDesktop);
+
+            L.marker(hangNadimCoords)
+              .addTo(mapDesktop)
+              .bindPopup(
+                `
+              <div style="text-align: center;">
+                <strong>Kantor</strong><br>
+                <small>Direktorat Pengelolaan Kawasan Bandara</small>
+              </div>
+            `
+              )
+              .openPopup();
+          } catch (error) {
+            console.error("Error peta desktop:", error);
+            footerMapElement.innerHTML =
+              '<div style="padding: 40px; text-align: center; color: #666;">' +
+              '<i class="bi bi-map" style="font-size: 2rem;"></i><br>' +
+              "📍 Peta Lokasi Bandara Hang Nadim<br>" +
+              "<small>Tidak dapat memuat peta interaktif</small>" +
+              "</div>";
+          }
+        }
+
+        // Peta Mobile
+        const footerMapMobileElement =
+          document.getElementById("footer-map-mobile");
+        if (footerMapMobileElement) {
+          try {
+            footerMapMobileElement.innerHTML = "";
+
+            if (footerMapMobileElement._leaflet_id) {
+              delete L.Map.Instances[footerMapMobileElement._leaflet_id];
+            }
+
+            mapMobile = L.map("footer-map-mobile", {
+              zoomControl: true,
+              dragging: true,
+              scrollWheelZoom: false,
+              tap: false,
+            }).setView(hangNadimCoords, 15);
+
+            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+              attribution:
+                '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+              maxZoom: 18,
+              minZoom: 10,
+            }).addTo(mapMobile);
+
+            L.marker(hangNadimCoords)
+              .addTo(mapMobile)
+              .bindPopup(
+                `
+              <div style="text-align: center;">
+                <strong>Kantor</strong><br>
+                <small>Direktorat Pengelolaan Kawasan Bandara</small>
+              </div>
+            `
+              )
+              .openPopup();
+          } catch (error) {
+            console.error("Error peta mobile:", error);
+            footerMapMobileElement.innerHTML =
+              '<div style="padding: 40px; text-align: center; color: #666;">' +
+              '<i class="bi bi-map" style="font-size: 2rem;"></i><br>' +
+              "📍 Peta Lokasi Bandara Hang Nadim<br>" +
+              "<small>Tidak dapat memuat peta interaktif</small>" +
+              "</div>";
+          }
+        }
+
+        // Perbaikan ukuran peta setelah render
+        setTimeout(() => {
+          if (mapDesktop) mapDesktop.invalidateSize();
+          if (mapMobile) mapMobile.invalidateSize();
+        }, 1000);
+      }
+
+      // Inisialisasi
+      document.addEventListener("DOMContentLoaded", function () {
+        // Active nav link
+        const currentPath = window.location.pathname;
+        document.querySelectorAll(".navbar .nav-link").forEach((link) => {
+          if (currentPath.includes(link.getAttribute("href"))) {
+            link.classList.add("active");
+          }
+        });
+
+        // Hapus active class dari dropdown toggle jika yang active adalah item dropdown
+        document.querySelectorAll(".dropdown-item").forEach((item) => {
+          if (
+            item.getAttribute("href") &&
+            currentPath.includes(item.getAttribute("href"))
+          ) {
+            item
+              .closest(".dropdown")
+              .querySelector(".dropdown-toggle")
+              .classList.add("active");
+          }
+        });
+
+        // Inisialisasi peta
+        setTimeout(initFooterMap, 500);
+      });
+
+      // Resize handler
+      window.addEventListener("resize", function () {
+        setTimeout(() => {
+          if (mapDesktop) mapDesktop.invalidateSize();
+          if (mapMobile) mapMobile.invalidateSize();
+        }, 300);
+      });
+    </script>
+  </body>
+</html>

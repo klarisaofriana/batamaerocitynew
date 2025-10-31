@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kontak - Batam Aerocity</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="images/logo_BA.jpeg" type="image/jpeg" />
+
+    <!-- External CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+      /* Hero Section */
+      .contact-hero {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          #0d4a8a 100%
+        );
+        color: white;
+        padding: 100px 0 60px;
+        margin-bottom: 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        min-height: 350px;
+        display: flex;
+        align-items: center;
+      }
+
+      .contact-hero .container {
+        position: relative;
+        z-index: 3;
+      }
+
+      .page-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+        color: white;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        animation: fadeInUp 1s ease-out;
+      }
+
+      .page-subtitle {
+        font-size: 1.1rem;
+        font-weight: 400;
+        max-width: 700px;
+        margin: 0 auto 30px;
+        color: rgba(255, 255, 255, 0.95);
+        line-height: 1.6;
+        animation: fadeInUp 1s ease-out 0.3s both;
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Contact CTA Button */
+      .hero-cta {
+        animation: fadeInUp 1s ease-out 0.6s both;
+      }
+
+      .cta-button {
+        background: linear-gradient(
+          135deg,
+          var(--secondary-color) 0%,
+          #e69100 100%
+        );
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 50px;
+        text-decoration: none;
+        display: inline-block;
+        transition: var(--transition);
+        box-shadow: 0 5px 15px rgba(248, 160, 28, 0.4);
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(248, 160, 28, 0.6);
+        color: white;
+      }
+
+      /* Contact Details */
+      .contact-details {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        transition: var(--transition);
+        height: 100%;
+      }
+
+      .contact-details:hover {
+        transform: translateY(-5px);
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      }
+
+      .contact-item:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .contact-icon {
+        background: linear-gradient(
+          135deg,
+          var(--secondary-color) 0%,
+          #e69100 100%
+        );
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        flex-shrink: 0;
+        font-size: 1.2rem;
+        box-shadow: 0 4px 10px rgba(248, 160, 28, 0.3);
+      }
+
+      .contact-text h5 {
+        color: var(--primary-color);
+        margin-bottom: 5px;
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      .contact-text p {
+        color: #555;
+        margin-bottom: 0;
+        line-height: 1.6;
+        font-size: 0.95rem;
+      }
+
+      /* Section Styling */
+      .contact-section {
+        padding: 40px 0 60px;
+      }
+
+      .contact-details h3 {
+        color: var(--primary-color);
+        font-weight: 700;
+        font-size: 1.5rem;
+        margin-bottom: 25px;
+        position: relative;
+        padding-bottom: 10px;
+      }
+
+      .contact-details h3::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 50px;
+        height: 3px;
+        background: var(--secondary-color);
+        border-radius: 2px;
+      }
+
+      /* Additional Information Section */
+      .info-section {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        transition: var(--transition);
+        height: 100%;
+      }
+
+      .info-section:hover {
+        transform: translateY(-5px);
+      }
+
+      .info-section h3 {
+        color: var(--primary-color);
+        font-weight: 700;
+        font-size: 1.5rem;
+        margin-bottom: 25px;
+        position: relative;
+        padding-bottom: 10px;
+      }
+
+      .info-section h3::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 50px;
+        height: 3px;
+        background: var(--secondary-color);
+        border-radius: 2px;
+      }
+
+      .info-item {
+        margin-bottom: 20px;
+      }
+
+      .info-item h5 {
+        color: var(--primary-color);
+        margin-bottom: 8px;
+        font-weight: 600;
+        font-size: 1.1rem;
+      }
+
+      .info-item p {
+        color: #555;
+        margin-bottom: 0;
+        line-height: 1.6;
+      }
+
+      /* Social Media Icons */
+      .social-media-icons {
+        display: flex;
+        gap: 15px;
+        margin-top: 10px;
+      }
+
+      .social-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        color: white;
+        font-size: 1.2rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      .social-icon:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        color: white;
+      }
+
+      .social-facebook {
+        background: linear-gradient(135deg, #3b5998, #4c70ba);
+      }
+
+      .social-instagram {
+        background: linear-gradient(135deg, #e4405f, #c13584);
+      }
+
+      .social-youtube {
+        background: linear-gradient(135deg, #ff0000, #cc0000);
+      }
+
+      /* Mobile Styles */
+      @media (max-width: 768px) {
+        .contact-hero {
+          padding: 80px 0 40px;
+          min-height: 280px;
+        }
+
+        .page-title {
+          font-size: 2rem;
+          margin-top: 10px;
+          margin-bottom: 15px;
+        }
+
+        .page-subtitle {
+          font-size: 1.1rem;
+          margin-bottom: 20px;
+        }
+
+        .contact-details,
+        .info-section {
+          padding: 25px;
+          margin-bottom: 20px;
+          height: auto;
+        }
+
+        .contact-item {
+          flex-direction: row;
+          text-align: left;
+        }
+
+        .contact-icon {
+          margin-right: 15px;
+          margin-bottom: 0;
+          align-self: flex-start;
+          width: 45px;
+          height: 45px;
+          font-size: 1.1rem;
+        }
+
+        .social-media-icons {
+          justify-content: center;
+        }
+
+        .contact-section .row {
+          align-items: stretch;
+        }
+
+        .contact-section .col-lg-7,
+        .contact-section .col-lg-5 {
+          display: flex;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.php">
+          <img
+            src="images/logo_BA.png"
+            alt="Logo Batam Aerocity"
+            class="logo-img"
+          />
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.php">Beranda</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="tentangDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Tentang Kami
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="tentangDropdown">
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="tentang_kami/latar_belakang.html"
+                    >Latar Belakang</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="tentang_kami/tugas_fungsi.html"
+                    >Tugas dan Fungsi</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="tentang_kami/struktur_organisasi.html"
+                    >Struktur Organisasi</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="layananDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Layanan
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="layananDropdown">
+                <li>
+                  <a class="dropdown-item" href="layanan/layanan_kami.php"
+                    >Layanan Kami</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="layanan/kemitraan.html"
+                    >Kemitraan</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="galeri.php">Galeri</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="kontak.html">Kontak</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Hero Section -->
+      <section class="contact-hero">
+        <div class="container">
+          <h1 class="page-title">Hubungi Kami</h1>
+          <p class="page-subtitle">
+            Tim Batam Aerocity siap membantu Anda dengan layanan terbaik.
+            Silakan hubungi kami melalui informasi kontak di bawah ini.
+          </p>
+          <div class="hero-cta">
+            <a href="#contact-section" class="cta-button">
+              <i class="fas fa-phone me-2"></i>Hubungi Kami Sekarang
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="contact-section" id="contact-section">
+        <div class="container">
+          <div class="row align-items-stretch">
+            <!-- Informasi Kontak Utama -->
+            <div class="col-lg-7 col-md-6 mb-4">
+              <div class="contact-details">
+                <h3>Kontak Informasi</h3>
+
+                <div class="contact-item">
+                  <div class="contact-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                  </div>
+                  <div class="contact-text">
+                    <h5>Email</h5>
+                    <p>batamaerocity@bpbatam.go.id</p>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <div class="contact-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                  </div>
+                  <div class="contact-text">
+                    <h5>Lokasi</h5>
+                    <p>Jl. Hang Nadim No.01, Batu Besar, Batam</p>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <div class="contact-icon">
+                    <i class="fa-solid fa-phone"></i>
+                  </div>
+                  <div class="contact-text">
+                    <h5>Telepon</h5>
+                    <p>+62 778 - 462 048</p>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <div class="contact-icon">
+                    <i class="fa-solid fa-clock"></i>
+                  </div>
+                  <div class="contact-text">
+                    <h5>Jam Operasional</h5>
+                    <p>Senin - Jumat: 07:30 - 16:30 WIB</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Informasi Tambahan -->
+            <div class="col-lg-5 col-md-6">
+              <div class="info-section">
+                <h3>Informasi Lainnya</h3>
+
+                <div class="info-item">
+                  <h5>Layanan Darurat</h5>
+                  <p>
+                    Untuk layanan darurat di luar jam operasional, silakan
+                    hubungi nomor telepon atau email utama kami.
+                  </p>
+                </div>
+
+                <div class="info-item">
+                  <h5>Kunjungan Langsung</h5>
+                  <p>
+                    Kami menerima kunjungan langsung selama jam operasional,
+                    disarankan untuk menghubungi terlebih dahulu.
+                  </p>
+                </div>
+
+                <div class="info-item">
+                  <h5>Alamat Lengkap</h5>
+                  <p>
+                    Direktorat Pengelolaan Kawasan Bandara<br />
+                    Bandara Internasional Hang Nadim Batam<br />
+                    Jl. Hang Nadim No.01, Batu Besar<br />
+                    Kec. Nongsa, Kota Batam<br />
+                    Kepulauan Riau 29465
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer Desktop -->
+    <footer class="text-white pt-4 pb-2 footer-desktop">
+      <div class="container">
+        <div class="row footer-grid">
+          <!-- Logo dan Deskripsi -->
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="footer-info-section">
+              <img
+                src="images/aerocity_logo.png"
+                alt="Batam Aerocity"
+                class="footer-logo"
+              />
+              <p class="footer-description">
+                Direktorat Pengelolaan Kawasan Bandara merupakan salah satu unit
+                usaha di bawah Anggota Kedeputian Bidang Pengelolaan Bandara,
+                Pelabuhan, dan Lalu Lintas Barang, yang memiliki tupoksi
+                melaksanakan perumusan, pengawasan pembangunan, pengendalian
+                kerja sama, operasional aset kawasan dan pengawasan pengelolaan
+                kawasan Bandar Udara Hang Nadim Batam.
+              </p>
+              <div class="social-icons mt-3">
+                <a
+                  href="https://www.facebook.com/share/1B16ggstpr/?mibextid=wwXIfr"
+                  class="text-white"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Facebook"
+                >
+                  <i class="bi bi-facebook"></i>
+                </a>
+                <a
+                  href="https://www.instagram.com/bpbatam?igsh=MWJwMzlkNzBhb3AzOQ=="
+                  class="text-white"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Instagram"
+                >
+                  <i class="bi bi-instagram"></i>
+                </a>
+                <a
+                  href="https://www.youtube.com/@BPBATAMBIFZA"
+                  class="text-white"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="YouTube"
+                >
+                  <i class="bi bi-youtube"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tautan Cepat -->
+          <div class="col-lg-2 col-md-6 mb-4">
+            <div class="footer-info-section">
+              <h5>TAUTAN CEPAT</h5>
+              <ul class="footer-links">
+                <li><a href="index.php">Beranda</a></li>
+                <li>
+                  <a href="tentang_kami/latar_belakang.html">Tentang Kami</a>
+                </li>
+                <li><a href="layanan/layanan_kami.php">Layanan</a></li>
+                <li><a href="galeri.php">Galeri</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Kantor Pusat -->
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="footer-info-section">
+              <h5>KANTOR PUSAT</h5>
+              <p>
+                <i class="bi bi-geo-alt"></i> Jl. Hang Nadim No.01, Batu Besar,
+                Batam
+              </p>
+              <div class="mini-map">
+                <div id="footer-map"></div>
+                <a
+                  href="https://maps.google.com/?q=Bandara+Hang+Nadim,Batam"
+                  class="map-link"
+                  target="_blank"
+                >
+                  <i class="bi bi-arrow-up-right-square me-1"></i> Lihat peta
+                  lebih besar
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Jam Operasional -->
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="footer-info-section">
+              <h5>JAM OPERASIONAL</h5>
+              <p><strong>Senin - Jumat</strong></p>
+              <p>07:30 - 16:30 WIB</p>
+              <p><strong>Sabtu - Minggu</strong></p>
+              <p>Tutup</p>
+
+              <div class="mt-4">
+                <h5>LAYANAN CEPAT</h5>
+                <p>
+                  <i class="bi bi-telephone-outbound"></i> +62 778 - 462 048
+                </p>
+                <p>
+                  <i class="bi bi-envelope-paper"></i>
+                  batamaerocity@bpbatam.go.id
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12">
+            <p class="footer-copyright">
+              Copyright © 2025 Batam Aerocity, All Rights Reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Footer Mobile -->
+    <footer class="text-white pt-4 pb-2 footer-mobile">
+      <div class="container">
+        <div class="footer-info-section">
+          <img
+            src="images/aerocity_logo.png"
+            alt="Batam Aerocity"
+            class="footer-logo"
+          />
+          <p class="footer-description">
+            Direktorat Pengelolaan Kawasan Bandara merupakan salah satu unit
+            usaha di bawah Anggota Kedeputian Bidang Pengelolaan Bandara,
+            Pelabuhan, dan Lalu Lintas Barang, yang memiliki tupoksi
+            melaksanakan perumusan, pengawasan pembangunan, pengendalian kerja
+            sama, operasional aset kawasan dan pengawasan pengelolaan kawasan
+            Bandar Udara Hang Nadim Batam.
+          </p>
+          <div class="social-icons">
+            <a
+              href="https://www.facebook.com/share/1B16ggstpr/?mibextid=wwXIfr"
+              class="text-white"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Facebook"
+            >
+              <i class="bi bi-facebook"></i>
+            </a>
+            <a
+              href="https://www.instagram.com/bpbatam?igsh=MWJwMzlkNzBhb3AzOQ=="
+              class="text-white"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Instagram"
+            >
+              <i class="bi bi-instagram"></i>
+            </a>
+            <a
+              href="https://www.youtube.com/@BPBATAMBIFZA"
+              class="text-white"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="YouTube"
+            >
+              <i class="bi bi-youtube"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Accordion untuk Mobile -->
+        <div class="accordion footer-accordion" id="footerAccordion">
+          <!-- Tautan Cepat -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseOne"
+              >
+                Tautan Cepat
+              </button>
+            </h2>
+            <div
+              id="collapseOne"
+              class="accordion-collapse collapse"
+              data-bs-parent="#footerAccordion"
+            >
+              <div class="accordion-body">
+                <ul class="footer-links">
+                  <li><a href="index.php">Beranda</a></li>
+                  <li>
+                    <a href="tentang_kami/latar_belakang.html">Tentang Kami</a>
+                  </li>
+                  <li><a href="layanan/layanan_kami.php">Layanan</a></li>
+                  <li><a href="galeri.php">Galeri</a></li>
+                  <li><a href="kontak.html">Kontak</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kantor Pusat -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseTwo"
+              >
+                Kantor Pusat
+              </button>
+            </h2>
+            <div
+              id="collapseTwo"
+              class="accordion-collapse collapse"
+              data-bs-parent="#footerAccordion"
+            >
+              <div class="accordion-body">
+                <p>
+                  <i class="bi bi-geo-alt"></i> Jl. Hang Nadim No.01, Batu
+                  Besar, Batam
+                </p>
+                <div class="mini-map">
+                  <div id="footer-map-mobile"></div>
+                  <a
+                    href="https://maps.google.com/?q=Bandara+Hang+Nadim,Batam"
+                    class="map-link"
+                    target="_blank"
+                  >
+                    <i class="bi bi-arrow-up-right-square me-1"></i> Lihat peta
+                    lebih besar
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Jam Operasional & Layanan Cepat -->
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseThree"
+              >
+                Jam Operasional & Layanan
+              </button>
+            </h2>
+            <div
+              id="collapseThree"
+              class="accordion-collapse collapse"
+              data-bs-parent="#footerAccordion"
+            >
+              <div class="accordion-body">
+                <h6>JAM OPERASIONAL</h6>
+                <p><strong>Senin - Jumat</strong></p>
+                <p>07:30 - 16:30 WIB</p>
+                <p><strong>Sabtu - Minggu</strong></p>
+                <p>Tutup</p>
+
+                <h6 class="mt-3">LAYANAN CEPAT</h6>
+                <p>
+                  <i class="bi bi-telephone-outbound"></i> +62 778 - 462 048
+                </p>
+                <p>
+                  <i class="bi bi-envelope-paper"></i>
+                  batamaerocity@bpbatam.go.id
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="row">
+          <div class="col-12">
+            <p class="footer-copyright">
+              Copyright © 2025 Batam Aerocity, All Rights Reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Peta Footer
+      let mapDesktop = null;
+      let mapMobile = null;
+
+      function initFooterMap() {
+        const hangNadimCoords = [1.120826, 104.112638];
+
+        // Peta Desktop
+        const footerMapElement = document.getElementById("footer-map");
+        if (footerMapElement) {
+          try {
+            footerMapElement.innerHTML = "";
+
+            if (footerMapElement._leaflet_id) {
+              delete L.Map.Instances[footerMapElement._leaflet_id];
+            }
+
+            mapDesktop = L.map("footer-map", {
+              zoomControl: true,
+              dragging: true,
+              scrollWheelZoom: false,
+              tap: false,
+            }).setView(hangNadimCoords, 15);
+
+            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+              attribution:
+                '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+              maxZoom: 18,
+              minZoom: 10,
+            }).addTo(mapDesktop);
+
+            L.marker(hangNadimCoords)
+              .addTo(mapDesktop)
+              .bindPopup(
+                `
+              <div style="text-align: center;">
+                <strong>Kantor</strong><br>
+                <small>Direktorat Pengelolaan Kawasan Bandara</small>
+              </div>
+            `
+              )
+              .openPopup();
+          } catch (error) {
+            console.error("Error peta desktop:", error);
+            footerMapElement.innerHTML =
+              '<div style="padding: 40px; text-align: center; color: #666;">' +
+              '<i class="bi bi-map" style="font-size: 2rem;"></i><br>' +
+              "📍 Peta Lokasi Bandara Hang Nadim<br>" +
+              "<small>Tidak dapat memuat peta interaktif</small>" +
+              "</div>";
+          }
+        }
+
+        // Peta Mobile
+        const footerMapMobileElement =
+          document.getElementById("footer-map-mobile");
+        if (footerMapMobileElement) {
+          try {
+            footerMapMobileElement.innerHTML = "";
+
+            if (footerMapMobileElement._leaflet_id) {
+              delete L.Map.Instances[footerMapMobileElement._leaflet_id];
+            }
+
+            mapMobile = L.map("footer-map-mobile", {
+              zoomControl: true,
+              dragging: true,
+              scrollWheelZoom: false,
+              tap: false,
+            }).setView(hangNadimCoords, 15);
+
+            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+              attribution:
+                '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+              maxZoom: 18,
+              minZoom: 10,
+            }).addTo(mapMobile);
+
+            L.marker(hangNadimCoords)
+              .addTo(mapMobile)
+              .bindPopup(
+                `
+              <div style="text-align: center;">
+                <strong>Kantor</strong><br>
+                <small>Direktorat Pengelolaan Kawasan Bandara</small>
+              </div>
+            `
+              )
+              .openPopup();
+          } catch (error) {
+            console.error("Error peta mobile:", error);
+            footerMapMobileElement.innerHTML =
+              '<div style="padding: 40px; text-align: center; color: #666;">' +
+              '<i class="bi bi-map" style="font-size: 2rem;"></i><br>' +
+              "📍 Peta Lokasi Bandara Hang Nadim<br>" +
+              "<small>Tidak dapat memuat peta interaktif</small>" +
+              "</div>";
+          }
+        }
+
+        // Perbaikan ukuran peta setelah render
+        setTimeout(() => {
+          if (mapDesktop) mapDesktop.invalidateSize();
+          if (mapMobile) mapMobile.invalidateSize();
+        }, 1000);
+      }
+
+      // Inisialisasi
+      document.addEventListener("DOMContentLoaded", function () {
+        // Active nav link
+        const currentPath = window.location.pathname;
+        document.querySelectorAll(".navbar .nav-link").forEach((link) => {
+          if (currentPath.includes(link.getAttribute("href"))) {
+            link.classList.add("active");
+          }
+        });
+
+        // Hapus active class dari dropdown toggle jika yang active adalah item dropdown
+        document.querySelectorAll(".dropdown-item").forEach((item) => {
+          if (
+            item.getAttribute("href") &&
+            currentPath.includes(item.getAttribute("href"))
+          ) {
+            item
+              .closest(".dropdown")
+              .querySelector(".dropdown-toggle")
+              .classList.add("active");
+          }
+        });
+
+        // Inisialisasi peta
+        setTimeout(initFooterMap, 500);
+      });
+
+      // Resize handler
+      window.addEventListener("resize", function () {
+        setTimeout(() => {
+          if (mapDesktop) mapDesktop.invalidateSize();
+          if (mapMobile) mapMobile.invalidateSize();
+        }, 300);
+      });
+    </script>
+  </body>
+</html>
